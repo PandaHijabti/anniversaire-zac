@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise anniversaire</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111, #3b0a45);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 40px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 80px;
+    }
+
+    .card {
+      width: 180px;
+      height: 250px;
+      background: linear-gradient(145deg, #ff4f8b, #7b2cff);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: pointer;
+      transition: 0.6s;
+      user-select: none;
+    }
+
+    .card:hover {
+      transform: scale(1.08);
+    }
+
+    .selected {
+      position: fixed;
+      top: 60%; /* au lieu de 50 */
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1.4);
+      z-index: 10;
+      background: linear-gradient(145deg, gold, orange);
+      color: #111;
+      font-weight: bold;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0);
+    }
+
+   .message {
+  position: fixed;
+  top: 20%;
+  left: 20%;
+  transform: translateX(-50%);
+  font-size: 35px;
+  font-weight: bold;
+  display: none;
+  z-index: 50; /* plus haut que la carte */
+  animation: pop 1s ease forwards;
+}
+
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      font-size: 25px;
+      animation: fall 3s linear forwards;
+      z-index: 20;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎂 Choisis une carte et découvre ton cadeau d'anniversaire de tes 30 ans🎂</h1>
+
+<div class="cards">
+  <div class="card" onclick="reveal(this, 'Coffret HORACE 💫')">Carte 1</div>
+  <div class="card" onclick="reveal(this, 'Montre Phantom ⌚')">Carte 2</div>
+  <div class="card" onclick="reveal(this, 'BD & découvrir 😲 ')">Carte 3</div>
+  <div class="card" onclick="reveal(this, 'Sac de voyage dimension cabine 🎒')">Carte 4</div>
+</div>
+
+ <div id="message" class="message"></div>
+
+  <audio id="music" src="anniversaire song.mp3"></audio>
+
+  <script>
+    let alreadyClicked = false;
+
+    function reveal(card, gift) {
+      if (alreadyClicked) return;
+      alreadyClicked = true;
+
+      document.querySelectorAll(".card").forEach(carte => {
+        if (carte !== card) {
+          carte.classList.add("hidden");
+        }
+      });
+
+      card.classList.add("selected");
+      card.innerHTML = gift;
+
+      document.getElementById("message").style.display = "block";
+      typeMessage("🎉 Joyeux anniversaire !!! 🎉 de la part de Petit Panda 🐼");
+
+      const music = document.getElementById("music");
+      music.play();
+
+      launchConfetti();
+    }
+
+    function typeMessage(text) {
+  const message = document.getElementById("message");
+  message.innerHTML = "";
+
+  let index = 0;
+
+  const interval = setInterval(() => {
+    message.innerHTML += text[index];
+    index++;
+
+    if (index === text.length) {
+      clearInterval(interval);
+    }
+  }, 70);
+}
+
+    function launchConfetti() {
+      const emojis = ["🎉", "🎊", "✨", "🎁", "💖", "⭐"];
+
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
